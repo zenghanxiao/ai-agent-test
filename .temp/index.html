@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>在线教育平台</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; }
+        header { background-color: #003366; color: white; padding: 1em 0; text-align: center; }
+        nav { background-color: #f4f4f4; text-align: center; padding: 0.5em 0; }
+        nav a { margin: 0 1em; text-decoration: none; color: #333; }
+        .container { padding: 20px; }
+        .tab-content { display: none; padding: 20px; border-top: 1px solid #ddd; }
+        .active { display: block; }
+        footer { text-align: center; padding: 1em 0; background-color: #f4f4f4; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>欢迎来到我们的在线教育平台</h1>
+    </header>
+    <nav>
+        <a href="#home" class="tab-link active" onclick="openTab(event, 'home')">首页</a>
+        <a href="#practical-courses" class="tab-link" onclick="openTab(event, 'practical-courses')">实战课</a>
+        <a href="#systematic-courses" class="tab-link" onclick="openTab(event, 'systematic-courses')">体系课</a>
+        <a href="#about-us" class="tab-link" onclick="openTab(event, 'about-us')">关于我们</a>
+    </nav>
+
+    <div id="home" class="tab-content active">
+        <h2>首页</h2>
+        <div class="container">
+            <h3>热门课程</h3>
+            <p>这里是热门课程的介绍内容。</p>
+
+            <h3>上新课程</h3>
+            <p>这里是最新上线课程的介绍内容。</p>
+
+            <h3>爆款课程</h3>
+            <p>这里是销量最高的爆款课程的介绍内容。</p>
+        </div>
+    </div>
+
+    <div id="practical-courses" class="tab-content">
+        <h2>实战课</h2>
+        <p>这里展示所有实战课程的内容。</p>
+    </div>
+
+    <div id="systematic-courses" class="tab-content">
+        <h2>体系课</h2>
+        <p>这里展示所有体系化课程的内容。</p>
+    </div>
+
+    <div id="about-us" class="tab-content">
+        <h2>关于我们</h2>
+        <p>联系我们：</p>
+        <ul>
+            <li>邮箱：contact@onlineedu.com</li>
+            <li>电话：123-456-7890</li>
+            <li>地址：中国某省某市某区某街道123号</li>
+        </ul>
+    </div>
+
+    <footer>
+        &copy; 2023 在线教育平台. 保留所有权利.
+    </footer>
+
+    <script>
+        function openTab(event, tabName) {
+            var i, tabcontent, tablinks;
+            tabcontent = document.getElementsByClassName("tab-content");
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].className = tabcontent[i].className.replace(" active", "");
+            }
+            tablinks = document.getElementsByClassName("tab-link");
+            for (i = 0; i < tablinks.length; i++) {
+                tablinks[i].className = tablinks[i].className.replace(" active", "");
+            }
+            document.getElementById(tabName).className += " active";
+            event.currentTarget.className += " active";
+        }
+    </script>
+</body>
+</html>
